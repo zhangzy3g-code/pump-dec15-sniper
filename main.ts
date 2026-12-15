@@ -28,7 +28,14 @@ const ENTRY_GAP_SLOTS = 120;
 // Entry filters (fresh coin, real buy pressure, tradeable depth).
 const MAX_AGE_SLOTS = 300;
 const MIN_TRADES = 6;
-const MIN_BUY_SHARE_BPS = 7000; // >=70% of traded SOL volume is buys
+// Raised 7000 -> 7500 after dev grade1 (net +0.0717 SOL, win rate 19%,
+// fees+tx ~0.0345 SOL on 47 round trips): with that fee load, marginal
+// 70%-share entries do not pay for themselves, so require stronger buy
+// dominance before spending a slot. Dev re-grade: net +0.0725 SOL, same
+// 47 round trips, guardrails still met. (Tightening the stop to -12% was
+// also tried and rejected: net fell to +0.0277 SOL as eventual winners
+// dip through -12% first.)
+const MIN_BUY_SHARE_BPS = 7500; // >=75% of traded SOL volume is buys
 const MIN_REAL_RESERVES = 2n * LAMPORTS;
 const MAX_REAL_RESERVES = 20n * LAMPORTS;
 const MAX_QUIET_SLOTS = 50; // a trade within the last 50 slots
